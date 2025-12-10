@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit task{% endblock %}
+
+{% block main %}
+<div class="max-w-xl mx-auto bg-white shadow-lg p-8 rounded-xl mt-10">
+    <h1 class="text-2xl font-bold mb-6">Edit task</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label class="block mb-2 font-medium">User</label>
+        <select name="user" class="w-full border p-2 rounded mb-4">
+            {% for user in users %}
+                <option value="{{ user.id }}" {% if user.id == task.user.id %}selected{% endif %}>
+                    {{ user.username }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label class="block mb-2 font-medium">Title</label>
+        <input type="text" name="title" class="w-full border p-2 rounded mb-4"
+               value="{{ task.title }}">
+
+        <label class="block mb-2 font-medium">Description</label>
+        <textarea name="description" class="w-full border p-2 rounded mb-4">{{ task.description }}</textarea>
+
+        <label class="block mb-2 font-medium">Due date</label>
+        <input type="date" name="due_date" class="w-full border p-2 rounded mb-4"
+               value="{{ task.due_date|date:'Y-m-d' }}">
+
+        <label class="block mb-2 font-medium">Current image</label>
+        <img src="{{ task.image.url }}" class="w-32 rounded mb-4">
+
+        <label class="block mb-2 font-medium">Upload new image (optional)</label>
+        <input type="file" name="image" class="mb-6">
+
+        <button class="w-full py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+            Save changes
+        </button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <header class="shadow-md bg-white sticky top-0 z-20">
+        <nav class="max-w-7xl mx-auto flex items-center justify-between py-4 px-6">
+            <div class="text-2xl font-bold tracking-wide select-none">
+                Sdelay <span class="text-blue-600">Online</span>
+            </div>
+
+            <ul class="hidden md:flex space-x-8 text-gray-700 font-medium">
+                <li><a href="#" class="hover:text-black transition">Главная</a></li>
+                <li><a href="#" class="hover:text-black transition">Услуги</a></li>
+                <li><a href="#" class="hover:text-black transition">Портфолио</a></li>
+                <li><a href="#" class="hover:text-black transition">Контакты</a></li>
+            </ul>
+
+            <button class="md:hidden text-gray-700 focus:outline-none" id="menu-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" 
+                     fill="none" viewBox="0 0 24 24" stroke-width="1.5" 
+                     stroke="currentColor" class="w-7 h-7">
+                    <path stroke-linecap="round" stroke-linejoin="round" 
+                          d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t text-gray-700 py-2">
+            <a href="#" class="block px-6 py-2 hover:bg-gray-100">Главная</a>
+            <a href="#" class="block px-6 py-2 hover:bg-gray-100">Услуги</a>
+            <a href="#" class="block px-6 py-2 hover:bg-gray-100">Портфолио</a>
+            <a href="#" class="block px-6 py-2 hover:bg-gray-100">Контакты</a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto py-10 px-6">
+        {% block main %}
+        {% endblock %}
+    </main>
+
+    <footer class="text-center py-6 text-gray-600">
+        This is the footer
+    </footer>
+
+</body>
+</html>
